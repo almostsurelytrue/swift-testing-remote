@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource IDs double as test identifiers: uiautomator reports them as
+     "dev.experiment.demoapp:id/<name>", the counterpart of iOS's
+     accessibilityIdentifier. They match ../UIBridge's iOS DemoApp. -->
+<resources>
+  <item name="countLabel" type="id" />
+  <item name="incrementButton" type="id" />
+  <item name="showMessageButton" type="id" />
+  <item name="delayedMessage" type="id" />
+  <item name="nameField" type="id" />
+  <item name="greetingLabel" type="id" />
+  <!-- The -Showcase screen (see ShowcaseScreen.java). -->
+  <item name="appearanceLabel" type="id" />
+  <item name="localeLabel" type="id" />
+  <item name="notificationsToggle" type="id" />
+  <item name="volumeSlider" type="id" />
+  <item name="quantityStepper" type="id" />
+  <item name="sizePicker" type="id" />
+  <item name="sizeLabel" type="id" />
+  <item name="unicodeField" type="id" />
+  <item name="unicodeEcho" type="id" />
+  <item name="gestureArea" type="id" />
+  <item name="zoomLabel" type="id" />
+  <item name="rotationLabel" type="id" />
+  <item name="microphoneButton" type="id" />
+  <item name="microphoneStatus" type="id" />
+  <item name="deepLinkLabel" type="id" />
+  <item name="tinyButton" type="id" />
+  <item name="loadButton" type="id" />
+  <item name="loadStatus" type="id" />
+  <item name="itemsList" type="id" />
+</resources>

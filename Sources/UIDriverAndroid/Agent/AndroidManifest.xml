@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UIDriver's on-device agent. It targets itself, so starting it never
+     restarts the app under test. The host sets android:versionName to a hash
+     of these sources, so it can tell whether a device runs the current build. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.uidriver.agent">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+  <application android:label="UIDriver Agent" android:hasCode="true" />
+  <instrumentation
+      android:name=".AgentInstrumentation"
+      android:targetPackage="dev.uidriver.agent"
+      android:label="UIDriver Agent" />
+</manifest>

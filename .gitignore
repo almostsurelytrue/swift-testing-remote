@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# SwiftPM
+.build/
+Packages/
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcresult
+
+# Xcode's package workspaces, except the root package's shared schemes
+Examples/**/.swiftpm/
+/.swiftpm/*
+!/.swiftpm/xcode/
+/.swiftpm/xcode/*
+!/.swiftpm/xcode/xcshareddata/
+
+# VS Code
+.vscode/

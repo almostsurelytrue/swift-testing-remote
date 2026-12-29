@@ -1,0 +1,65 @@
+# Tests that need no devices, on macOS and Linux, and (on demand) the device
+# suites on iOS simulators.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      devices:
+        description: Also run ui-driver-example and UITesting on iOS simulators
+        type: boolean
+        default: false
+
+jobs:
+  macos:
+    name: Host tests (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - name: Test the package and examples
+        run: Scripts/test-all.sh
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: host-test-logs
+          path: ${{ runner.temp }}/swift-testing-remote-tests
+    env:
+      TMPDIR: ${{ runner.temp }}
+
+  linux:
+    name: Host tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: swift:6.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the package
+        run: swift test
+
+  devices:
+    name: Device suites (iOS simulators)
+    if: github.event_name == 'workflow_dispatch' && inputs.devices
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - name: Test on simulators
+        run: Scripts/test-all.sh --devices --xcui
+        env:
+          UIDRIVER_TARGETS: ios
+          UITESTING_DESTINATION: platform=iOS Simulator,OS=latest,name=iPhone 16 Pro
+          TMPDIR: ${{ runner.temp }}
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-test-logs
+          path: ${{ runner.temp }}/swift-testing-remote-tests
