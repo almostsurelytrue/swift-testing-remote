@@ -79,7 +79,3 @@ Scripts/test-all.sh --xcui       # plus UITesting on a simulator
 - The iOS backend uses private simulator frameworks, so a new Xcode can break it. Use it only in tests.
 - Only simulators and emulators are supported on iOS and Android. Real Android devices may work through `UIDRIVER_ANDROID_DEVICES` but are untested.
 - Linux is untested. The bridge, the driver, and the Android backend avoid Apple-only APIs, but have only been run on macOS.
-
-## License
-
-[MIT](LICENSE)
